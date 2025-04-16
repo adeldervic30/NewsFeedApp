@@ -19,7 +19,7 @@ fun FilterChips(
         "Sve" to "all",
         "Politika" to "pol",
         "Sport" to "spo",
-        "Nauka/tehnologija" to "sci",
+        "Nauka/Tehnologija" to "sci",
         "Zdravlje" to "zdr"
     )
 

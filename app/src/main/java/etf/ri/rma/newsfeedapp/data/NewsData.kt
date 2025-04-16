@@ -3,6 +3,7 @@ package etf.ri.rma.newsfeedapp.data
 import etf.ri.rma.newsfeedapp.model.NewsItem
 import java.util.UUID
 
+
 object NewsData {
     fun getAllNews(): List<NewsItem> {
         return listOf(
@@ -57,6 +58,26 @@ object NewsData {
                 source = "N1",
                 publishedDate = "2025-04-17"
             ),
+            NewsItem(
+                id = UUID.randomUUID().toString(),
+                title = "Predsjednik najavio nove reforme",
+                snippet = "Planovi za unapređenje ekonomije predstavljeni javnosti...",
+                imageUrl = null,
+                category = "Politika",
+                isFeatured = true,
+                source = "Politika.ba",
+                publishedDate = "2025-04-30"
+            ),
+            NewsItem(
+                id = UUID.randomUUID().toString(),
+                title = "Opozicija kritikuje budžet za narednu godinu",
+                snippet = "Rasprava u parlamentu o prioritetima finansiranja...",
+                imageUrl = null,
+                category = "Politika",
+                isFeatured = false,
+                source = "Vijesti.ba",
+                publishedDate = "2025-05-01"
+            ),
 
             NewsItem(
                 id = UUID.randomUUID().toString(),
@@ -107,6 +128,26 @@ object NewsData {
                 isFeatured = false,
                 source = "TenisInfo",
                 publishedDate = "2025-04-29"
+            ),
+            NewsItem(
+                id = UUID.randomUUID().toString(),
+                title = "Košarkaški tim BiH izborio plasman na Eurobasket",
+                snippet = "Velika pobjeda u odlučujućoj utakmici kvalifikacija...",
+                imageUrl = null,
+                category = "Sport",
+                isFeatured = true,
+                source = "Basket.ba",
+                publishedDate = "2025-05-02"
+            ),
+            NewsItem(
+                id = UUID.randomUUID().toString(),
+                title = "Fudbalski derbi privukao rekordnu posjetu",
+                snippet = "Navijači uživali u spektakularnom meču...",
+                imageUrl = null,
+                category = "Sport",
+                isFeatured = false,
+                source = "Fudbal.ba",
+                publishedDate = "2025-05-03"
             ),
 
             NewsItem(
@@ -159,59 +200,16 @@ object NewsData {
                 source = "Znanost.ba",
                 publishedDate = "2025-04-21"
             ),
-
-
             NewsItem(
                 id = UUID.randomUUID().toString(),
-                title = "Nova kampanja za mentalno zdravlje",
-                snippet = "Vlada pokreće inicijativu za mlade...",
+                title = "Novi softver za analizu podataka predstavljen u BiH",
+                snippet = "Inovativno rješenje za velike kompanije i istraživače...",
                 imageUrl = null,
-                category = "Zdravlje",
+                category = "Nauka/Tehnologija",
                 isFeatured = true,
-                source = "Zdravlje.ba",
-                publishedDate = "2025-04-15"
-            ),
-            NewsItem(
-                id = UUID.randomUUID().toString(),
-                title = "Proljetne alergije u porastu",
-                snippet = "Ljekari savjetuju kako se zaštititi...",
-                imageUrl = null,
-                category = "Zdravlje",
-                isFeatured = false,
-                source = "Buka",
-                publishedDate = "2025-04-16"
-            ),
-            NewsItem(
-                id = UUID.randomUUID().toString(),
-                title = "Vakcinacija djece ponovo u fokusu",
-                snippet = "Povećan broj roditelja odlučuje se za vakcine...",
-                imageUrl = null,
-                category = "Zdravlje",
-                isFeatured = false,
-                source = "Klix",
-                publishedDate = "2025-04-17"
-            ),
-            NewsItem(
-                id = UUID.randomUUID().toString(),
-                title = "Besplatni pregledi za građane",
-                snippet = "Akcija organizovana u više gradova...",
-                imageUrl = null,
-                category = "Zdravlje",
-                isFeatured = true,
-                source = "Oslobođenje",
-                publishedDate = "2025-04-18"
-            ),
-            NewsItem(
-                id = UUID.randomUUID().toString(),
-                title = "Zdravstveni sistem suočen s izazovima",
-                snippet = "Nedostatak osoblja u bolnicama sve veći...",
-                imageUrl = null,
-                category = "Zdravlje",
-                isFeatured = false,
-                source = "Avaz",
-                publishedDate = "2025-04-19"
-            ),
-
+                source = "Tech.ba",
+                publishedDate = "2025-05-04"
             )
+        )
     }
 }
