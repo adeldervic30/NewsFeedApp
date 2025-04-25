@@ -5,10 +5,15 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.navigation.NavController
 import etf.ri.rma.newsfeedapp.model.NewsItem
 
 @Composable
-fun NewsList(newsItems: List<NewsItem>, selectedCategory: String) {
+fun NewsList(
+    newsItems: List<NewsItem>,
+    selectedCategory: String,
+    navController: NavController
+) {
     if (newsItems.isEmpty()) {
         val message = if (selectedCategory == "All") {
             "Nema pronađenih vijesti."
@@ -17,14 +22,14 @@ fun NewsList(newsItems: List<NewsItem>, selectedCategory: String) {
         }
         MessageCard(message)
     } else {
-        LazyColumn (
+        LazyColumn(
             modifier = Modifier.testTag("news_list")
-        ){
+        ) {
             items(newsItems, key = { it.id }) { item ->
                 if (item.isFeatured)
-                    FeaturedNewsCard(item)
+                    FeaturedNewsCard(item, navController)
                 else
-                    StandardNewsCard(item)
+                    StandardNewsCard(item, navController)
             }
         }
     }

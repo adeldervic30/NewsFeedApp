@@ -48,6 +48,8 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+    implementation ("androidx.navigation:navigation-compose:2.8.9")
+    implementation ("androidx.compose.material3:material3:1.2.0-alpha03")
 
     testImplementation(libs.junit)
     testImplementation(kotlin("test"))

@@ -3,15 +3,14 @@ package etf.ri.rma.newsfeedapp.screen
 import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import etf.ri.rma.newsfeedapp.data.NewsData
 
-
 @Composable
-fun NewsFeedScreen() {
+fun NewsFeedScreen(navController: NavController) {
     val allNews = remember { NewsData.getAllNews() }
     var selectedCategory by remember { mutableStateOf("Sve") }
     var sortOrder by remember { mutableStateOf<SortOrder?>(null) }
@@ -27,18 +26,39 @@ fun NewsFeedScreen() {
         null -> filteredNews
     }
 
-    Column(modifier = Modifier.fillMaxSize().padding(8.dp)) {
-        FilterChips(
-            selectedCategory = selectedCategory,
-            onCategorySelected = { selectedCategory = it }
-        )
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .padding(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = selectedCategory == "Politika",
+                onClick = { selectedCategory = "Politika" },
+                modifier = Modifier.testTag("filter_chip_pol"),
+                label = { Text("Politika") }
+            )
+            FilterChip(
+                selected = selectedCategory == "Sport",
+                onClick = { selectedCategory = "Sport" },
+                modifier = Modifier.testTag("filter_chip_spo"),
+                label = { Text("Sport") }
+            )
+            FilterChip(
+                selected = selectedCategory == "Nauka/Tehnologija",
+                onClick = { selectedCategory = "Nauka/Tehnologija" },
+                modifier = Modifier.testTag("filter_chip_sci"),
+                label = { Text("Nauka/Tehnologija") }
+            )
+            FilterChip(
+                selected = selectedCategory == "Sve",
+                onClick = { selectedCategory = "Sve" },
+                modifier = Modifier.testTag("filter_chip_all"),
+                label = { Text("All") }
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = sortOrder == SortOrder.ASCENDING,
                 onClick = {
@@ -55,11 +75,17 @@ fun NewsFeedScreen() {
                 modifier = Modifier.testTag("sort_chip_date_desc"),
                 label = { Text("Datum ⇧") }
             )
+            FilterChip(
+                selected = false,
+                onClick = { navController.navigate("/filters") },
+                modifier = Modifier.testTag("filter_chip_date"),
+                label = { Text("Filter po datumu") }
+            )
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        NewsList(newsItems = sortedNews, selectedCategory)
+        NewsList(newsItems = sortedNews, selectedCategory, navController)
     }
 }
 
