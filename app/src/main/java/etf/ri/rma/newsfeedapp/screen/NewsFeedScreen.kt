@@ -1,24 +1,68 @@
 package etf.ri.rma.newsfeedapp.screen
 
-import androidx.compose.runtime.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import etf.ri.rma.newsfeedapp.data.NewsData
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun NewsFeedScreen(navController: NavController) {
     val allNews = remember { NewsData.getAllNews() }
-    var selectedCategory by remember { mutableStateOf("Sve") }
-    var sortOrder by remember { mutableStateOf<SortOrder?>(null) }
 
-    val filteredNews = when (selectedCategory) {
-        "Sve" -> allNews
-        else -> allNews.filter { it.category == selectedCategory }
+    var selectedCategory by rememberSaveable { mutableStateOf("Sve") }
+    var sortOrder by rememberSaveable { mutableStateOf<SortOrder?>(null) }
+    var selectedRange by rememberSaveable { mutableStateOf<Pair<String, String>?>(null) }
+    var unwantedWords by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+
+    val outputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+
+    LaunchedEffect(Unit) {
+        navController.currentBackStackEntryFlow.collectLatest { backStackEntry ->
+            backStackEntry.savedStateHandle.get<String>("selectedCategory")?.let {
+                selectedCategory = it
+                backStackEntry.savedStateHandle.remove<String>("selectedCategory")
+            }
+            backStackEntry.savedStateHandle.get<String>("selectedRange")?.let { rangeString ->
+                val parts = rangeString.split("|")
+                if (parts.size == 2) {
+                    selectedRange = parts[0] to parts[1]
+                }
+                backStackEntry.savedStateHandle.remove<String>("selectedRange")
+            }
+            backStackEntry.savedStateHandle.get<String>("unwantedWords")?.let { wordsString ->
+                unwantedWords = wordsString.split("|").filter { it.isNotBlank() }
+                backStackEntry.savedStateHandle.remove<String>("unwantedWords")
+            }
+        }
     }
+
+
+
+    val filteredNews = allNews
+        .filter { newsItem -> selectedCategory == "Sve" || newsItem.category == selectedCategory }
+        .filter { newsItem ->
+            selectedRange?.let { range ->
+                val (startString, endString) = range
+                val startDate = LocalDate.parse(startString, outputFormatter)
+                val endDate = LocalDate.parse(endString, outputFormatter)
+                val newsDate = LocalDate.parse(newsItem.publishedDate, outputFormatter)
+                newsDate in startDate..endDate
+            } ?: true
+        }
+        .filter { newsItem ->
+            unwantedWords.none { word ->
+                newsItem.title.contains(word, ignoreCase = true) ||
+                        newsItem.snippet.contains(word, ignoreCase = true)
+            }
+        }
 
     val sortedNews = when (sortOrder) {
         SortOrder.ASCENDING -> filteredNews.sortedBy { it.publishedDate }
@@ -26,9 +70,11 @@ fun NewsFeedScreen(navController: NavController) {
         null -> filteredNews
     }
 
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(8.dp)) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(8.dp)
+    ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = selectedCategory == "Politika",

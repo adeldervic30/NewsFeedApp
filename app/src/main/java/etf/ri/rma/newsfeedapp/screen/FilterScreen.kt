@@ -13,7 +13,6 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FilterScreen(
@@ -29,13 +28,14 @@ fun FilterScreen(
     var showDatePicker by remember { mutableStateOf(false) }
     var selectedRange by remember { mutableStateOf<Pair<String, String>?>(null) }
 
+    val outputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+
     if (showDatePicker) {
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        val formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
                         val start = dateRangePickerState.selectedStartDateMillis?.let {
                             Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate()
                         }
@@ -43,7 +43,7 @@ fun FilterScreen(
                             Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()).toLocalDate()
                         }
                         if (start != null && end != null) {
-                            selectedRange = Pair(start.format(formatter), end.format(formatter))
+                            selectedRange = Pair(start.format(outputFormatter), end.format(outputFormatter))
                         }
                         showDatePicker = false
                     }
@@ -117,7 +117,11 @@ fun FilterScreen(
 
         Button(
             onClick = {
-                onApplyFilters(selectedCategory, selectedRange, unwantedWords)
+                navController.previousBackStackEntry?.savedStateHandle?.apply {
+                    set("selectedCategory", selectedCategory)
+                    selectedRange?.let { set("selectedRange", "${it.first}|${it.second}") }
+                    set("unwantedWords", unwantedWords.joinToString("|"))
+                }
                 navController.popBackStack()
             },
             modifier = Modifier.testTag("filter_apply_button")

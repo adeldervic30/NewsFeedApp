@@ -3,9 +3,11 @@ package etf.ri.rma.newsfeedapp
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import etf.ri.rma.newsfeedapp.screen.FilterScreen
 import etf.ri.rma.newsfeedapp.screen.NewsDetailsScreen
 import etf.ri.rma.newsfeedapp.screen.NewsFeedScreen
@@ -21,7 +23,7 @@ class MainActivity : ComponentActivity() {
                 }
                 composable("/filters") {
                     FilterScreen(
-                        navController,
+                        navController = navController,
                         onApplyFilters = { category, dateRange, unwantedWords ->
                             println("Kategorija: $category")
                             println("Opseg datuma: $dateRange")
@@ -29,8 +31,11 @@ class MainActivity : ComponentActivity() {
                         }
                     )
                 }
-                composable("details/{id}") { backStackEntry ->
-                    val id = backStackEntry.arguments?.getString("id") ?: return@composable
+                composable(
+                    route = "details/{newsId}",
+                    arguments = listOf(navArgument("newsId") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    val id = backStackEntry.arguments?.getString("newsId") ?: return@composable
                     NewsDetailsScreen(navController, id)
                 }
             }
