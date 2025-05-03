@@ -59,6 +59,8 @@ dependencies {
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.ui.test.junit4)
     androidTestImplementation("org.jetbrains.kotlin:kotlin-test")
+    androidTestImplementation ("androidx.navigation:navigation-testing:2.7.3")
+
 
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
