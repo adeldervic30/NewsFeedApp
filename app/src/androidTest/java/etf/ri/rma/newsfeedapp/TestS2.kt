@@ -97,7 +97,7 @@ class TestS2 {
     @Test
     fun detaljiVijestiNajblizeVijesti(){
         //provjera za najblize vijesti
-        val formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
+        val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
         var newsId=-1
         var news:NewsItem
         var newsFromSameCategory:List<NewsItem>

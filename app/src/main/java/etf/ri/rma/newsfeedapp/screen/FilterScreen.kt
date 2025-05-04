@@ -20,6 +20,12 @@ fun FilterScreen(
     onApplyFilters: (String, Pair<String, String>?, List<String>) -> Unit
 ) {
     val categories = listOf("Politika", "Sport", "Nauka/Tehnologija", "Sve")
+    val chipTags = listOf(
+        "filter_chip_pol",
+        "filter_chip_spo",
+        "filter_chip_sci",
+        "filter_chip_all"
+    )
     var selectedCategory by remember { mutableStateOf("Sve") }
     var unwantedWord by remember { mutableStateOf("") }
     var unwantedWords by remember { mutableStateOf(listOf<String>()) }
@@ -61,14 +67,20 @@ fun FilterScreen(
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+            .testTag("filter_chip_more"),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            categories.forEach { category ->
+            categories.forEachIndexed { index, category ->
                 FilterChip(
                     selected = selectedCategory == category,
-                    onClick = { selectedCategory = category },
-                    label = { Text(category) },
-                    modifier = Modifier.testTag("filter_chip_${category.lowercase()}")
+                    onClick  = { selectedCategory = category },
+                    label    = { Text(category) },
+                    modifier = Modifier.testTag(chipTags[index])
                 )
             }
         }

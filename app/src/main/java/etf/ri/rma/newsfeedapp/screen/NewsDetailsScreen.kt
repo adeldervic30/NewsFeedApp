@@ -36,18 +36,27 @@ fun NewsDetailsScreen(navController: NavController, newsId: String) {
         return
     }
 
-    val formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
-    val thisDate = LocalDate.parse(newsItem.publishedDate, formatter)
+    val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+    val outputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+    val thisDate = try {
+        LocalDate.parse(newsItem.publishedDate, formatter)
+    } catch (e: Exception) {
+        null
+    }
 
-    val relatedNews = NewsData.getAllNews()
-        .filter { it.id != newsItem.id && it.category == newsItem.category }
-        .sortedWith(
-            compareBy(
-                { kotlin.math.abs(LocalDate.parse(it.publishedDate, formatter).toEpochDay() - thisDate.toEpochDay()) },
-                { it.title }
+    val relatedNews = if (thisDate != null) {
+        NewsData.getAllNews()
+            .filter { it.id != newsItem.id && it.category == newsItem.category }
+            .sortedWith(
+                compareBy(
+                    { kotlin.math.abs(LocalDate.parse(it.publishedDate, formatter).toEpochDay() - thisDate.toEpochDay()) },
+                    { it.title }
+                )
             )
-        )
-        .take(2)
+            .take(2)
+    } else {
+        emptyList()
+    }
 
     Column(
         modifier = Modifier
@@ -55,11 +64,28 @@ fun NewsDetailsScreen(navController: NavController, newsId: String) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(text = newsItem.title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.testTag("details_title"))
-        Text(text = newsItem.snippet, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.testTag("details_snippet"))
-        Text(text = "Kategorija: ${newsItem.category}", modifier = Modifier.testTag("details_category"))
-        Text(text = "Izvor: ${newsItem.source}", modifier = Modifier.testTag("details_source"))
-        Text(text = "Datum: ${newsItem.publishedDate}", modifier = Modifier.testTag("details_date"))
+        Text(
+            text = newsItem.title,
+            style = MaterialTheme.typography.headlineMedium,
+            modifier = Modifier.testTag("details_title")
+        )
+        Text(
+            text = newsItem.snippet,
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.testTag("details_snippet")
+        )
+        Text(
+            text = "Kategorija: ${newsItem.category}",
+            modifier = Modifier.testTag("details_category")
+        )
+        Text(
+            text = "Izvor: ${newsItem.source}",
+            modifier = Modifier.testTag("details_source")
+        )
+        Text(
+            text = "Datum: ${try { LocalDate.parse(newsItem.publishedDate, formatter).format(outputFormatter) } catch (e: Exception) { newsItem.publishedDate }}",
+            modifier = Modifier.testTag("details_date")
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
         Text(text = "Povezane vijesti iz iste kategorije", style = MaterialTheme.typography.titleMedium)
@@ -69,7 +95,11 @@ fun NewsDetailsScreen(navController: NavController, newsId: String) {
                 text = item.title,
                 modifier = Modifier
                     .clickable {
-                        navController.navigate("details/${item.id}")
+                        navController.navigate("details/${item.id}"){
+                            popUpTo("details/${newsItem.id}") {
+                                inclusive = true
+                            }
+                        }
                     }
                     .testTag("related_news_title_${index + 1}")
             )
