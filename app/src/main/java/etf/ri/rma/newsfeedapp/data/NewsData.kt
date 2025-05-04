@@ -9,7 +9,7 @@ object NewsData {
         return listOf(
 
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "0",
                 title = "Politički lideri postigli dogovor o reformama",
                 snippet = "Nakon višemjesečnih pregovora, stranke postigle sporazum...",
                 imageUrl = null,
@@ -19,7 +19,7 @@ object NewsData {
                 publishedDate = "2025-04-13"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "1",
                 title = "Usvojen novi zakon o javnim nabavkama",
                 snippet = "Parlament BiH usvojio dugo očekivane izmjene zakona...",
                 imageUrl = null,
@@ -29,7 +29,7 @@ object NewsData {
                 publishedDate = "2025-04-14"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "2",
                 title = "Vlada RS najavila nove infrastrukturne projekte",
                 snippet = "Milionske investicije planirane u narednoj godini...",
                 imageUrl = null,
@@ -39,7 +39,7 @@ object NewsData {
                 publishedDate = "2025-04-15"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "3",
                 title = "Održana debata o ustavnim promjenama",
                 snippet = "Stručnjaci i političari raspravljali o mogućim izmjenama Ustava...",
                 imageUrl = null,
@@ -49,7 +49,7 @@ object NewsData {
                 publishedDate = "2025-04-16"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "4",
                 title = "EU pojačava prisustvo u BiH",
                 snippet = "Nova misija podrške demokratiji i reformama...",
                 imageUrl = null,
@@ -59,7 +59,7 @@ object NewsData {
                 publishedDate = "2025-04-17"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "5",
                 title = "Predsjednik najavio nove reforme",
                 snippet = "Planovi za unapređenje ekonomije predstavljeni javnosti...",
                 imageUrl = null,
@@ -69,7 +69,7 @@ object NewsData {
                 publishedDate = "2025-04-30"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "6",
                 title = "Opozicija kritikuje budžet za narednu godinu",
                 snippet = "Rasprava u parlamentu o prioritetima finansiranja...",
                 imageUrl = null,
@@ -80,7 +80,7 @@ object NewsData {
             ),
 
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "7",
                 title = "Atletičarka iz BiH oborila rekord",
                 snippet = "Fantastičan nastup na međunarodnom mitingu...",
                 imageUrl = null,
@@ -90,7 +90,7 @@ object NewsData {
                 publishedDate = "2025-04-25"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id ="8",
                 title = "Trener smijenjen nakon serije poraza",
                 snippet = "Novi strateg najavljen za naredno kolo...",
                 imageUrl = null,
@@ -100,7 +100,7 @@ object NewsData {
                 publishedDate = "2025-04-26"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "9",
                 title = "Bokserski meč privukao hiljade gledalaca",
                 snippet = "Spektakularan okršaj dva šampiona...",
                 imageUrl = null,
@@ -110,7 +110,7 @@ object NewsData {
                 publishedDate = "2025-04-27"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id ="10",
                 title = "BiH tim na e-sport prvenstvu",
                 snippet = "Mlada ekipa predstavlja državu u CS:GO takmičenju...",
                 imageUrl = null,
@@ -120,7 +120,7 @@ object NewsData {
                 publishedDate = "2025-04-28"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "11",
                 title = "Teniski turnir donosi nova iznenađenja",
                 snippet = "Mladi talenti briljiraju na terenima...",
                 imageUrl = null,
@@ -130,7 +130,7 @@ object NewsData {
                 publishedDate = "2025-04-29"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "12",
                 title = "Košarkaški tim BiH izborio plasman na Eurobasket",
                 snippet = "Velika pobjeda u odlučujućoj utakmici kvalifikacija...",
                 imageUrl = null,
@@ -140,7 +140,7 @@ object NewsData {
                 publishedDate = "2025-05-02"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "13",
                 title = "Fudbalski derbi privukao rekordnu posjetu",
                 snippet = "Navijači uživali u spektakularnom meču...",
                 imageUrl = null,
@@ -151,7 +151,7 @@ object NewsData {
             ),
 
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "14",
                 title = "BiH istraživači razvili novi test za dijabetes",
                 snippet = "Rano otkrivanje pomoću jednostavne analize krvi...",
                 imageUrl = null,
@@ -161,7 +161,7 @@ object NewsData {
                 publishedDate = "2025-04-17"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "15",
                 title = "Domaći startap lansira aplikaciju za učenje jezika",
                 snippet = "Inovativna platforma koristi AI za personalizovano učenje...",
                 imageUrl = null,
@@ -171,7 +171,7 @@ object NewsData {
                 publishedDate = "2025-04-18"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "16",
                 title = "Otkriven novi način skladištenja energije",
                 snippet = "Naučnici razvili baterije koje traju duže i pune se brže...",
                 imageUrl = null,
@@ -181,7 +181,7 @@ object NewsData {
                 publishedDate = "2025-04-19"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "17",
                 title = "Bosanskohercegovački naučnik nagrađen u EU",
                 snippet = "Dobitnik prestižne nagrade za istraživanje u oblasti genetike...",
                 imageUrl = null,
@@ -191,7 +191,7 @@ object NewsData {
                 publishedDate = "2025-04-20"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id ="18",
                 title = "Roboti asistenti testirani u sarajevskim bolnicama",
                 snippet = "Nova tehnologija olakšava rad medicinskom osoblju...",
                 imageUrl = null,
@@ -201,7 +201,7 @@ object NewsData {
                 publishedDate = "2025-04-21"
             ),
             NewsItem(
-                id = UUID.randomUUID().toString(),
+                id = "19",
                 title = "Novi softver za analizu podataka predstavljen u BiH",
                 snippet = "Inovativno rješenje za velike kompanije i istraživače...",
                 imageUrl = null,

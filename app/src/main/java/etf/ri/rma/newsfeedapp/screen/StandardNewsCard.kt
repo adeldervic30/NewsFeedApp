@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -19,12 +20,13 @@ import etf.ri.rma.newsfeedapp.R
 import etf.ri.rma.newsfeedapp.model.NewsItem
 
 @Composable
-fun StandardNewsCard(news: NewsItem, navController: NavController) {
+fun StandardNewsCard(news: NewsItem, onClick: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp)
-            .clickable { navController.navigate("details/${news.id}") }
+            .clickable(onClick = onClick)
+            .testTag("details_title_${news.id}")
     ) {
         Row(modifier = Modifier.padding(12.dp)) {
             Image(
@@ -63,3 +65,4 @@ fun StandardNewsCard(news: NewsItem, navController: NavController) {
         }
     }
 }
+

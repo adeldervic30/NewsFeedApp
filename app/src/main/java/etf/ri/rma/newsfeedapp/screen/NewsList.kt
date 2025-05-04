@@ -26,11 +26,14 @@ fun NewsList(
             modifier = Modifier.testTag("news_list")
         ) {
             items(newsItems, key = { it.id }) { item ->
+                val onClick = { navController.navigate("details/${item.id}") }
+
                 if (item.isFeatured)
-                    FeaturedNewsCard(item, navController)
+                    FeaturedNewsCard(item, onClick)
                 else
-                    StandardNewsCard(item, navController)
+                    StandardNewsCard(item, onClick)
             }
+
         }
     }
 }

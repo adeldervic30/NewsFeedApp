@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -20,13 +21,14 @@ import etf.ri.rma.newsfeedapp.model.NewsItem
 import etf.ri.rma.newsfeedapp.R
 
 @Composable
-fun FeaturedNewsCard(news: NewsItem, navController: NavController) {
+fun FeaturedNewsCard(news: NewsItem, onClick: () -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp)
-            .clickable { navController.navigate("details/${news.id}") },
-        shape = RoundedCornerShape(12.dp),
+            .clickable(onClick = onClick)
+            .testTag("details_title_${news.id}"),
+    shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(6.dp)
     ) {
         Column(
@@ -73,3 +75,4 @@ fun FeaturedNewsCard(news: NewsItem, navController: NavController) {
         }
     }
 }
+

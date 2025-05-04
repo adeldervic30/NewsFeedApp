@@ -124,8 +124,8 @@ fun NewsFeedScreen(navController: NavController) {
             FilterChip(
                 selected = false,
                 onClick = { navController.navigate("/filters") },
-                modifier = Modifier.testTag("filter_chip_date"),
-                label = { Text("Filter po datumu") }
+                modifier = Modifier.testTag("filter_chip_more"),
+                label = { Text("Više filtera") }
             )
         }
 

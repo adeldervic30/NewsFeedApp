@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -16,7 +17,24 @@ import java.time.format.DateTimeFormatter
 fun NewsDetailsScreen(navController: NavController, newsId: String) {
     val newsItem = remember {
         NewsData.getAllNews().find { it.id == newsId }
-    } ?: return
+    }
+
+    if (newsItem == null) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text("News not found", style = MaterialTheme.typography.bodyLarge)
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(onClick = { navController.popBackStack() }) {
+                Text("Nazad")
+            }
+        }
+        return
+    }
 
     val formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
     val thisDate = LocalDate.parse(newsItem.publishedDate, formatter)
@@ -31,9 +49,10 @@ fun NewsDetailsScreen(navController: NavController, newsId: String) {
         )
         .take(2)
 
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(16.dp),
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(text = newsItem.title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.testTag("details_title"))
