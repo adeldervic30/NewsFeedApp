@@ -23,6 +23,7 @@ fun NewsFeedScreen(navController: NavController) {
     var unwantedWords by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
 
     val outputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+    val savedStateHandle = navController.currentBackStackEntry?.savedStateHandle
 
     LaunchedEffect(Unit) {
         navController.currentBackStackEntryFlow.collectLatest { backStackEntry ->
@@ -43,8 +44,6 @@ fun NewsFeedScreen(navController: NavController) {
             }
         }
     }
-
-
 
     val filteredNews = allNews
         .filter { newsItem -> selectedCategory == "Sve" || newsItem.category == selectedCategory }
@@ -78,25 +77,37 @@ fun NewsFeedScreen(navController: NavController) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(
                 selected = selectedCategory == "Politika",
-                onClick = { selectedCategory = "Politika" },
+                onClick = {
+                    selectedCategory = "Politika"
+                    savedStateHandle?.set("selectedCategory", "Politika")
+                },
                 modifier = Modifier.testTag("filter_chip_pol"),
                 label = { Text("Politika") }
             )
             FilterChip(
                 selected = selectedCategory == "Sport",
-                onClick = { selectedCategory = "Sport" },
+                onClick = {
+                    selectedCategory = "Sport"
+                    savedStateHandle?.set("selectedCategory", "Sport")
+                },
                 modifier = Modifier.testTag("filter_chip_spo"),
                 label = { Text("Sport") }
             )
             FilterChip(
                 selected = selectedCategory == "Nauka/Tehnologija",
-                onClick = { selectedCategory = "Nauka/Tehnologija" },
+                onClick = {
+                    selectedCategory = "Nauka/Tehnologija"
+                    savedStateHandle?.set("selectedCategory", "Nauka/Tehnologija")
+                },
                 modifier = Modifier.testTag("filter_chip_sci"),
                 label = { Text("Nauka/Tehnologija") }
             )
             FilterChip(
                 selected = selectedCategory == "Sve",
-                onClick = { selectedCategory = "Sve" },
+                onClick = {
+                    selectedCategory = "Sve"
+                    savedStateHandle?.set("selectedCategory", "Sve")
+                },
                 modifier = Modifier.testTag("filter_chip_all"),
                 label = { Text("All") }
             )

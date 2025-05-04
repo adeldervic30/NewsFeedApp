@@ -26,7 +26,11 @@ fun FilterScreen(
         "filter_chip_sci",
         "filter_chip_all"
     )
-    var selectedCategory by remember { mutableStateOf("Sve") }
+    val defaultCategory = navController.previousBackStackEntry
+        ?.savedStateHandle
+        ?.get<String>("selectedCategory") ?: "Sve"
+    var selectedCategory by remember { mutableStateOf(defaultCategory) }
+
     var unwantedWord by remember { mutableStateOf("") }
     var unwantedWords by remember { mutableStateOf(listOf<String>()) }
 
