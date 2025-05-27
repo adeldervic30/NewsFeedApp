@@ -3,9 +3,8 @@ package etf.ri.rma.newsfeedapp.data
 import etf.ri.rma.newsfeedapp.model.NewsItem
 import etf.ri.rma.newsfeedapp.network.NetworkModule
 import etf.ri.rma.newsfeedapp.network.NewsDTO
+import etf.ri.rma.newsfeedapp.network.NewsResponse
 import java.time.LocalDateTime
-import java.util.*
-import kotlin.collections.LinkedHashMap
 
 class InvalidUUIDException(message: String) : Exception(message)
 
@@ -18,16 +17,14 @@ object NewsDAO {
     suspend fun getTopStoriesByCategory(category: String): List<NewsItem> {
         val now = LocalDateTime.now()
         val lastFetched = lastFetchedTimestamps[category]
-
         val recentNews = allNews.filter { it.category == category }
 
         return if (lastFetched != null && now.minusSeconds(30).isBefore(lastFetched)) {
             recentNews
         } else {
             val response = NetworkModule.newsApi.getTopStoriesByCategory(API_KEY, category)
-            val newNews = response.data.mapNotNull { dto -> dto.toNewsItem() }
+            val newNews = response.data.mapNotNull { it.toNewsItem() }
 
-            // Uklanjanje duplikata
             val newUniqueNews = newNews.filterNot { newItem ->
                 allNews.any { it.uuid == newItem.uuid }
             }
@@ -35,7 +32,6 @@ object NewsDAO {
             allNews.addAll(newUniqueNews)
             lastFetchedTimestamps[category] = now
 
-            // Postavljanje featured vijesti na početak
             val featured = newUniqueNews.map { it.copy(isFeatured = true) }
             featured + recentNews
         }
@@ -55,16 +51,17 @@ object NewsDAO {
         return similar
     }
 
+
     private fun NewsDTO.toNewsItem(): NewsItem? {
         return NewsItem(
-            uuid = uuid,
-            title = title,
-            snippet = snippet,
+            uuid = uuid ?: return null,
+            title = title ?: return null,
+            snippet = snippet ?: "",
             imageUrl = image_url,
-            category = category.firstOrNull() ?: "Nepoznata",
+            category = category?.firstOrNull() ?: "Nepoznata",
             isFeatured = false,
-            source = source,
-            publishedDate = published_at
+            source = source ?: "Nepoznat",
+            publishedDate = published_at ?: ""
         )
     }
 }
