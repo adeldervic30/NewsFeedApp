@@ -16,7 +16,7 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun NewsDetailsScreen(navController: NavController, newsId: String) {
     val newsItem = remember {
-        NewsData.getAllNews().find { it.id == newsId }
+        NewsData.getAllNews().find { it.uuid == newsId }
     }
 
     if (newsItem == null) {
@@ -46,7 +46,7 @@ fun NewsDetailsScreen(navController: NavController, newsId: String) {
 
     val relatedNews = if (thisDate != null) {
         NewsData.getAllNews()
-            .filter { it.id != newsItem.id && it.category == newsItem.category }
+            .filter { it.uuid != newsItem.uuid && it.category == newsItem.category }
             .sortedWith(
                 compareBy(
                     { kotlin.math.abs(LocalDate.parse(it.publishedDate, formatter).toEpochDay() - thisDate.toEpochDay()) },
@@ -95,8 +95,8 @@ fun NewsDetailsScreen(navController: NavController, newsId: String) {
                 text = item.title,
                 modifier = Modifier
                     .clickable {
-                        navController.navigate("details/${item.id}"){
-                            popUpTo("details/${newsItem.id}") {
+                        navController.navigate("details/${item.uuid}"){
+                            popUpTo("details/${newsItem.uuid}") {
                                 inclusive = true
                             }
                         }

@@ -27,7 +27,7 @@ fun FeaturedNewsCard(news: NewsItem, onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(8.dp)
             .clickable(onClick = onClick)
-            .testTag("details_title_${news.id}"),
+            .testTag("details_title_${news.uuid}"),
     shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(6.dp)
     ) {

@@ -26,7 +26,7 @@
                 .fillMaxWidth()
                 .padding(8.dp)
                 .clickable(onClick = onClick)
-                .testTag("details_title_${news.id}")
+                .testTag("details_title_${news.uuid}")
         ) {
             Row(modifier = Modifier.padding(12.dp)) {
                 Image(

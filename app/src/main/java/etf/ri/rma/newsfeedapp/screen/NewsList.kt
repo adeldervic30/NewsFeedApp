@@ -25,8 +25,8 @@ fun NewsList(
         LazyColumn(
             modifier = Modifier.testTag("news_list")
         ) {
-            items(newsItems, key = { it.id }) { item ->
-                val onClick = { navController.navigate("details/${item.id}") }
+            items(newsItems, key = { it.uuid }) { item ->
+                val onClick = { navController.navigate("details/${item.uuid}") }
 
                 if (item.isFeatured)
                     FeaturedNewsCard(item, onClick)
