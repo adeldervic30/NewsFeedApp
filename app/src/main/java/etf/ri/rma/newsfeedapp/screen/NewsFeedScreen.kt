@@ -9,9 +9,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import etf.ri.rma.newsfeedapp.data.NewsData
+import kotlinx.coroutines.flow.collectLatest
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import kotlinx.coroutines.flow.collectLatest
 
 @Composable
 fun NewsFeedScreen(navController: NavController) {
@@ -74,44 +74,13 @@ fun NewsFeedScreen(navController: NavController) {
             .fillMaxSize()
             .padding(8.dp)
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(
-                selected = selectedCategory == "Politika",
-                onClick = {
-                    selectedCategory = "Politika"
-                    savedStateHandle?.set("selectedCategory", "Politika")
-                },
-                modifier = Modifier.testTag("filter_chip_pol"),
-                label = { Text("Politika") }
-            )
-            FilterChip(
-                selected = selectedCategory == "Sport",
-                onClick = {
-                    selectedCategory = "Sport"
-                    savedStateHandle?.set("selectedCategory", "Sport")
-                },
-                modifier = Modifier.testTag("filter_chip_spo"),
-                label = { Text("Sport") }
-            )
-            FilterChip(
-                selected = selectedCategory == "Nauka/Tehnologija",
-                onClick = {
-                    selectedCategory = "Nauka/Tehnologija"
-                    savedStateHandle?.set("selectedCategory", "Nauka/Tehnologija")
-                },
-                modifier = Modifier.testTag("filter_chip_sci"),
-                label = { Text("Nauka/Tehnologija") }
-            )
-            FilterChip(
-                selected = selectedCategory == "Sve",
-                onClick = {
-                    selectedCategory = "Sve"
-                    savedStateHandle?.set("selectedCategory", "Sve")
-                },
-                modifier = Modifier.testTag("filter_chip_all"),
-                label = { Text("All") }
-            )
-        }
+        FilterChips(
+            selectedCategory = selectedCategory,
+            onCategorySelected = {
+                selectedCategory = it
+                savedStateHandle?.set("selectedCategory", it)
+            }
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
