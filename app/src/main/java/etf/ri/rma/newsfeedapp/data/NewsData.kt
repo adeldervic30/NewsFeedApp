@@ -7,208 +7,105 @@ import java.util.UUID
 object NewsData {
     fun getAllNews(): List<NewsItem> {
         return listOf(
-
             NewsItem(
-                id = "0",
-                title = "Politički lideri postigli dogovor o reformama",
-                snippet = "Nakon višemjesečnih pregovora, stranke postigle sporazum...",
-                imageUrl = null,
-                category = "Politika",
-                isFeatured = true,
-                source = "Dnevni Avaz",
-                publishedDate = "2025-04-13"
-            ),
-            NewsItem(
-                id = "1",
-                title = "Usvojen novi zakon o javnim nabavkama",
-                snippet = "Parlament BiH usvojio dugo očekivane izmjene zakona...",
-                imageUrl = null,
-                category = "Politika",
+                uuid = "fc273e37-21b1-4d98-8547-75a9815f25e5",
+                title = "England vs West Indies: England drop three chances in second ODI",
+                snippet = "It's never been that female players are not worthy to play at night - Mauresmo. Video, 00:02:35It's never been that female players are not worthy to play at nig...",
+                imageUrl = "https://ichef.bbci.co.uk/ace/standard/1024/cpsprodpb/5a92/live/0bc1ba40-3edf-11f0-835b-310c7b938e84.jpg",
+                category = "sports",
                 isFeatured = false,
-                source = "Klix.ba",
-                publishedDate = "2025-04-14"
+                source = "bbc.co.uk",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id = "2",
-                title = "Vlada RS najavila nove infrastrukturne projekte",
-                snippet = "Milionske investicije planirane u narednoj godini...",
-                imageUrl = null,
-                category = "Politika",
+                uuid = "4c293f4f-89b3-4a1a-aa69-d72c8cc27a0f",
+                title = "Champions League final: Two dead in France amid PSG fans celebrations",
+                snippet = "PSG fans take to the streets of Paris after their side are crowned Champions League winners with a 5-0 win over Inter Milan. (1:02)...",
+                imageUrl = "https://a.espncdn.com/combiner/i?img=%2Fphoto%2F2025%2F0601%2Fr1501034_1296x729_16%2D9.jpg",
+                category = "sports",
                 isFeatured = false,
-                source = "RTRS",
-                publishedDate = "2025-04-15"
+                source = "espn.com",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id = "3",
-                title = "Održana debata o ustavnim promjenama",
-                snippet = "Stručnjaci i političari raspravljali o mogućim izmjenama Ustava...",
-                imageUrl = null,
-                category = "Politika",
-                isFeatured = true,
-                source = "BHRT",
-                publishedDate = "2025-04-16"
-            ),
-            NewsItem(
-                id = "4",
-                title = "EU pojačava prisustvo u BiH",
-                snippet = "Nova misija podrške demokratiji i reformama...",
-                imageUrl = null,
-                category = "Politika",
+                uuid = "42e19b9f-604c-4509-9a4b-ce25c07005ea",
+                title = "Lachie Stewart: Scottish Commonwealth Games gold medallist dies aged 81",
+                snippet = "Scottish distance runner Lachie Stewart has died aged 81.\n\nStewart won 10,000m gold for Scotland at the 1970 Commonwealth Games...",
+                imageUrl = "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/472b/live/da4ee990-3edb-11f0-835b-310c7b938e84.jpg",
+                category = "sports",
                 isFeatured = false,
-                source = "N1",
-                publishedDate = "2025-04-17"
+                source = "bbc.co.uk",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id = "5",
-                title = "Predsjednik najavio nove reforme",
-                snippet = "Planovi za unapređenje ekonomije predstavljeni javnosti...",
-                imageUrl = null,
-                category = "Politika",
-                isFeatured = true,
-                source = "Politika.ba",
-                publishedDate = "2025-04-30"
-            ),
-            NewsItem(
-                id = "6",
-                title = "Opozicija kritikuje budžet za narednu godinu",
-                snippet = "Rasprava u parlamentu o prioritetima finansiranja...",
-                imageUrl = null,
-                category = "Politika",
+                uuid = "4c2f42aa-937b-48aa-ac1e-6fc4b48caa3f",
+                title = "HOW TO NEGOTIATE CEASEFIRE WHEN YOU HAVEN’T DESTROYED THE ENEMY’S CAPABILITY TO ESCALATE – INDIAN WAR LESSONS FOR THE KREMLIN",
+                snippet = "Tomorrow, Monday June 2, the second round of “direct” negotiations between Russian and Ukrainian delegations...",
+                imageUrl = "https://johnhelmer.net/wp-content/webpc-passthru.php?src=https://johnhelmer.net/wp-content/uploads/2025/06/3204.jpg&nocache=1",
+                category = "politics",
                 isFeatured = false,
-                source = "Vijesti.ba",
-                publishedDate = "2025-05-01"
-            ),
-
-            NewsItem(
-                id = "7",
-                title = "Atletičarka iz BiH oborila rekord",
-                snippet = "Fantastičan nastup na međunarodnom mitingu...",
-                imageUrl = null,
-                category = "Sport",
-                isFeatured = true,
-                source = "Sport.ba",
-                publishedDate = "2025-04-25"
+                source = "johnhelmer.net",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id ="8",
-                title = "Trener smijenjen nakon serije poraza",
-                snippet = "Novi strateg najavljen za naredno kolo...",
-                imageUrl = null,
-                category = "Sport",
+                uuid = "d2472576-cc41-479d-b13e-7a5559883fae",
+                title = "ADB President Announces $10 Billion for India's Urban Infrastructure",
+                snippet = "Asian Development Bank (ADB) President Masato Kanda has committed up to USD 10 billion, including third-party capital...",
+                imageUrl = "https://www.deccanchronicle.com/h-upload/2025/06/01/1923505-ani-20250601113745.jpg",
+                category = "general",
                 isFeatured = false,
-                source = "Reprezentacija.ba",
-                publishedDate = "2025-04-26"
+                source = "deccanchronicle.com",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id = "9",
-                title = "Bokserski meč privukao hiljade gledalaca",
-                snippet = "Spektakularan okršaj dva šampiona...",
-                imageUrl = null,
-                category = "Sport",
+                uuid = "c628e98e-7201-4fda-bc11-f8408aa01fe6",
+                title = "England Tour: Mukesh's Strikes Bring India A Back into Game as Lions Slip to 333/5 at Lunch",
+                snippet = "Canterbury: Pacer Mukesh Kumar struck three quick blows as India A staged a fine comeback despite Max Holden's eighth first-class hundred...",
+                imageUrl = "https://www.deccanchronicle.com/h-upload/2025/06/01/1923506-gbq81pubkaaq9at.jpg",
+                category = "general",
                 isFeatured = false,
-                source = "Ring.ba",
-                publishedDate = "2025-04-27"
+                source = "deccanchronicle.com",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id ="10",
-                title = "BiH tim na e-sport prvenstvu",
-                snippet = "Mlada ekipa predstavlja državu u CS:GO takmičenju...",
-                imageUrl = null,
-                category = "Sport",
-                isFeatured = true,
-                source = "E-sport.ba",
-                publishedDate = "2025-04-28"
-            ),
-            NewsItem(
-                id = "11",
-                title = "Teniski turnir donosi nova iznenađenja",
-                snippet = "Mladi talenti briljiraju na terenima...",
-                imageUrl = null,
-                category = "Sport",
+                uuid = "0a809d3c-9d0a-4f5b-8370-9dd7596056a2",
+                title = "Import Payment Delays in Pakistan as Dollar Shortage Worsens",
+                snippet = "Commercial banks across Pakistan are delaying import-related payments by two to three weeks due to a tightening dollar supply...",
+                imageUrl = "https://www.techjuice.pk/wp-content/uploads/2025/06/import-payment-delays-in-pakistan-as-dollar-shortage-worsens-techjuice-178203.jpg",
+                category = "tech",
                 isFeatured = false,
-                source = "TenisInfo",
-                publishedDate = "2025-04-29"
+                source = "techjuice.pk",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id = "12",
-                title = "Košarkaški tim BiH izborio plasman na Eurobasket",
-                snippet = "Velika pobjeda u odlučujućoj utakmici kvalifikacija...",
-                imageUrl = null,
-                category = "Sport",
-                isFeatured = true,
-                source = "Basket.ba",
-                publishedDate = "2025-05-02"
-            ),
-            NewsItem(
-                id = "13",
-                title = "Fudbalski derbi privukao rekordnu posjetu",
-                snippet = "Navijači uživali u spektakularnom meču...",
-                imageUrl = null,
-                category = "Sport",
+                uuid = "5b2c5455-aed7-44d8-9e83-a902c3cc2d0b",
+                title = "Dotemu’s CEO on how it makes new games that feel retro",
+                snippet = "Dotemu is on a pretty good run. The video game studio has built a niche making new games that feel like retro classics...",
+                imageUrl = "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/ss_2074a43b0e0f5f71629d459352e82524d7b3cb7a.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+                category = "tech",
                 isFeatured = false,
-                source = "Fudbal.ba",
-                publishedDate = "2025-05-03"
-            ),
-
-            NewsItem(
-                id = "14",
-                title = "BiH istraživači razvili novi test za dijabetes",
-                snippet = "Rano otkrivanje pomoću jednostavne analize krvi...",
-                imageUrl = null,
-                category = "Nauka/Tehnologija",
-                isFeatured = true,
-                source = "Nauka.ba",
-                publishedDate = "2025-04-17"
+                source = "theverge.com",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id = "15",
-                title = "Domaći startap lansira aplikaciju za učenje jezika",
-                snippet = "Inovativna platforma koristi AI za personalizovano učenje...",
-                imageUrl = null,
-                category = "Nauka/Tehnologija",
+                uuid = "794a1a93-1b52-4b5d-8a0f-dd48020b5c1c",
+                title = "Highlights From World's First Humanoid Robot Kickboxing Tournament",
+                snippet = "Jesse Orrall (he/him/his) is a Senior Video Producer for CNET. He covers future tech, sustainability and the social impact of innovation...",
+                imageUrl = "https://www.cnet.com/a/img/resize/871ddaa875fbe674ad8f042e87c2e7093014565a/hub/2025/05/30/de01c8ee-fece-4887-a66a-26dc791cab1b/s3j2719.jpg?auto=webp&fit=crop&height=675&width=1200",
+                category = "tech",
                 isFeatured = false,
-                source = "Tech.ba",
-                publishedDate = "2025-04-18"
+                source = "cnet.com",
+                publishedDate = "01-06-2025"
             ),
             NewsItem(
-                id = "16",
-                title = "Otkriven novi način skladištenja energije",
-                snippet = "Naučnici razvili baterije koje traju duže i pune se brže...",
-                imageUrl = null,
-                category = "Nauka/Tehnologija",
-                isFeatured = true,
-                source = "Balkan Science",
-                publishedDate = "2025-04-19"
-            ),
-            NewsItem(
-                id = "17",
-                title = "Bosanskohercegovački naučnik nagrađen u EU",
-                snippet = "Dobitnik prestižne nagrade za istraživanje u oblasti genetike...",
-                imageUrl = null,
-                category = "Nauka/Tehnologija",
+                uuid = "06d677ea-9ee1-49f6-929b-9288e4c78ada",
+                title = "Oats Idli Recipe (Requires No Fermentation)",
+                snippet = "If you know of oats, as the undefeated champ of Oats Porridge with milk and fruits (maybe), then think twice! Because here’s a recipe that’s going to change...",
+                imageUrl = "https://www.vegrecipesofindia.com/wp-content/uploads/2019/01/oats-idli-recipe-1a.jpg",
+                category = "food",
                 isFeatured = false,
-                source = "Index.ba",
-                publishedDate = "2025-04-20"
-            ),
-            NewsItem(
-                id ="18",
-                title = "Roboti asistenti testirani u sarajevskim bolnicama",
-                snippet = "Nova tehnologija olakšava rad medicinskom osoblju...",
-                imageUrl = null,
-                category = "Nauka/Tehnologija",
-                isFeatured = true,
-                source = "Znanost.ba",
-                publishedDate = "2025-04-21"
-            ),
-            NewsItem(
-                id = "19",
-                title = "Novi softver za analizu podataka predstavljen u BiH",
-                snippet = "Inovativno rješenje za velike kompanije i istraživače...",
-                imageUrl = null,
-                category = "Nauka/Tehnologija",
-                isFeatured = true,
-                source = "Tech.ba",
-                publishedDate = "2025-05-04"
+                source = "vegrecipesofindia.com",
+                publishedDate = "31-05-2025"
             )
         )
     }
