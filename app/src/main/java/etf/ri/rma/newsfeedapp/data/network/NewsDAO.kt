@@ -25,10 +25,9 @@ class NewsDAO {
 
     private val allStoriesCache = mutableListOf<NewsItem>()
     private val categoryTimestamps = mutableMapOf<String, Long>()
-    private var isInitialized = false
 
     companion object {
-        private const val CACHE_DURATION = 30_000L // 30 sekundi
+        private const val CACHE_DURATION = 30_000L
         private val VALID_CATEGORIES = setOf(
             "general", "science", "sports", "business", "health",
             "entertainment", "tech", "politics", "food", "travel", "technology"
@@ -36,7 +35,6 @@ class NewsDAO {
     }
 
     init {
-        // Initialize with manual data like in the second version
         allStoriesCache.addAll(NewsData.getAllNews())
     }
 
@@ -64,7 +62,6 @@ class NewsDAO {
                 language = "en"
             )
 
-            // Take only 3 items like in the second version
             val newItems = response.data.take(3).map { article ->
                 article.toNewsItem(category).copy(isFeatured = true)
             }
@@ -85,28 +82,6 @@ class NewsDAO {
         } catch (e: Exception) {
             Log.e("NewsDAO", "Failed to fetch news for category $category: ${e.message}")
             throw Exception("Failed to fetch news: ${e.message}")
-        }
-    }
-
-
-    private suspend fun initializeWithInitialStories() {
-        for (category in VALID_CATEGORIES) {
-            try {
-                val apiCategory = if (category == "tech") "technology" else category
-                val response = requireApiService().getTopStoriesByCategory(
-                    apiToken = APIToken.getToken(),
-                    category = apiCategory,
-                    language = "en"
-                )
-                response.data.take(3).forEach { article ->
-                    val newsItem = article.toNewsItem(category).copy(isFeatured = false)
-                    if (allStoriesCache.none { it.uuid == newsItem.uuid }) {
-                        allStoriesCache.add(newsItem)
-                    }
-                }
-            } catch (e: Exception) {
-                Log.e("NewsDAO", "Failed to initialize category $category: ${e.message}")
-            }
         }
     }
 
@@ -138,7 +113,6 @@ class NewsDAO {
         } catch (e: Exception) {
             Log.e("NewsDAO", "Error fetching similar stories: ${e.message}")
 
-            // Fallback to local similarity calculation like in original version
             val target = allStoriesCache.find { it.uuid == uuid } ?: return@withContext emptyList()
 
             return@withContext allStoriesCache
@@ -146,27 +120,6 @@ class NewsDAO {
                 .sortedByDescending { calculateSimilarity(it, target) }
                 .take(2)
         }
-    }
-
-    suspend fun getStoriesByCategory(category: String): List<NewsItem> = withContext(Dispatchers.IO) {
-        return@withContext if (shouldFetchFromApi(category)) {
-            val new = getTopStoriesByCategory(category)
-            val old = allStoriesCache.filter { it.category == category && it !in new }
-            new + old
-        } else {
-            allStoriesCache.filter { it.category == category }
-        }
-    }
-
-    fun getFeaturedStoriesByCategory(category: String): List<NewsItem> =
-        allStoriesCache.filter { it.category == category && it.isFeatured }
-
-    fun getStandardStoriesByCategory(category: String): List<NewsItem> =
-        allStoriesCache.filter { it.category == category && !it.isFeatured }
-
-    fun shouldFetchFromApi(category: String): Boolean {
-        val lastFetch = categoryTimestamps[category] ?: 0
-        return System.currentTimeMillis() - lastFetch > CACHE_DURATION
     }
 
     fun markOldFeaturedAsStandard(category: String) {
