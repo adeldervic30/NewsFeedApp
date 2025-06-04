@@ -1,6 +1,5 @@
 package etf.ri.rma.newsfeedapp.screen
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -13,12 +12,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavController
+import coil.compose.AsyncImage
+import coil.compose.rememberAsyncImagePainter
 import etf.ri.rma.newsfeedapp.model.NewsItem
-import etf.ri.rma.newsfeedapp.R
 
 @Composable
 fun FeaturedNewsCard(news: NewsItem, onClick: () -> Unit) {
@@ -28,7 +26,7 @@ fun FeaturedNewsCard(news: NewsItem, onClick: () -> Unit) {
             .padding(8.dp)
             .clickable(onClick = onClick)
             .testTag("details_title_${news.uuid}"),
-    shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(12.dp),
         elevation = CardDefaults.cardElevation(6.dp)
     ) {
         Column(
@@ -36,15 +34,20 @@ fun FeaturedNewsCard(news: NewsItem, onClick: () -> Unit) {
                 .fillMaxWidth()
                 .padding(12.dp)
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.newsfeatured),
-                contentDescription = "image",
+            val painter = rememberAsyncImagePainter(model = news.imageUrl)
+
+            AsyncImage(
+                model = news.imageUrl,
+                contentDescription = "featured image",
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(200.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color.LightGray),
-                contentScale = ContentScale.Crop
+                    .background(Color.LightGray)
+                    .testTag("news_image_${news.uuid}"),
+                contentScale = ContentScale.Crop,
+                placeholder = painter,
+                error = painter
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -69,10 +72,9 @@ fun FeaturedNewsCard(news: NewsItem, onClick: () -> Unit) {
             Text(
                 text = "${news.source} • ${news.publishedDate}",
                 style = MaterialTheme.typography.labelSmall,
-                modifier = Modifier.align(Alignment.Start),
-                color = Color.Gray
+                color = Color.Gray,
+                modifier = Modifier.align(Alignment.Start)
             )
         }
     }
 }
-

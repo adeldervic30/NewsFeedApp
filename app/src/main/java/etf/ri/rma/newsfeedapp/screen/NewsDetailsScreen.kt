@@ -9,99 +9,102 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import etf.ri.rma.newsfeedapp.data.NewsData
+import etf.ri.rma.newsfeedapp.data.network.NewsDAO
+import etf.ri.rma.newsfeedapp.model.NewsItem
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun NewsDetailsScreen(navController: NavController, newsId: String) {
-    val newsItem = remember {
-        NewsData.getAllNews().find { it.uuid == newsId }
+fun NewsDetailsScreen(
+    navController: NavController,
+    newsId: String,
+    newsDAO: NewsDAO
+) {
+    var newsItem by remember { mutableStateOf<NewsItem?>(null) }
+    var relatedNews by remember { mutableStateOf<List<NewsItem>>(emptyList()) }
+
+    val inputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
+    val outputFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy.")
+
+    LaunchedEffect(newsId) {
+        // Uzimamo vest iz keša
+        newsItem = newsDAO.getAllNewsCached().find { it.uuid == newsId }
+
+        newsItem?.let { currentNews ->
+            val newsDate = try {
+                LocalDate.parse(currentNews.publishedDate, inputFormatter)
+            } catch (e: Exception) {
+                null
+            }
+
+            if (newsDate != null) {
+                relatedNews = newsDAO.getAllNewsCached()
+                    .filter { it.category == currentNews.category && it.uuid != currentNews.uuid }
+                    .sortedBy { kotlin.math.abs(LocalDate.parse(it.publishedDate, inputFormatter).toEpochDay() - newsDate.toEpochDay()) }
+                    .take(2)
+            } else {
+                relatedNews = emptyList()
+            }
+        }
     }
 
     if (newsItem == null) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+        // Ako nije nađen nijedan podatak, pokazujemo poruku i dugme za povratak
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
         ) {
-            Text("News not found", style = MaterialTheme.typography.bodyLarge)
-            Spacer(modifier = Modifier.height(16.dp))
-            Button(onClick = { navController.popBackStack() }) {
-                Text("Nazad")
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(text = "Vest nije pronađena", style = MaterialTheme.typography.titleLarge)
+                Spacer(modifier = Modifier.height(16.dp))
+                Button(onClick = { navController.popBackStack() }) {
+                    Text("Nazad")
+                }
             }
         }
         return
     }
 
-    val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
-    val outputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
-    val thisDate = try {
-        LocalDate.parse(newsItem.publishedDate, formatter)
-    } catch (e: Exception) {
-        null
-    }
-
-    val relatedNews = if (thisDate != null) {
-        NewsData.getAllNews()
-            .filter { it.uuid != newsItem.uuid && it.category == newsItem.category }
-            .sortedWith(
-                compareBy(
-                    { kotlin.math.abs(LocalDate.parse(it.publishedDate, formatter).toEpochDay() - thisDate.toEpochDay()) },
-                    { it.title }
-                )
-            )
-            .take(2)
-    } else {
-        emptyList()
-    }
-
+    // Prikaz detalja
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
-            text = newsItem.title,
+            text = newsItem!!.title,
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.testTag("details_title")
         )
         Text(
-            text = newsItem.snippet,
+            text = newsItem!!.snippet,
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.testTag("details_snippet")
         )
+        Text("Kategorija: ${newsItem!!.category}", modifier = Modifier.testTag("details_category"))
+        Text("Izvor: ${newsItem!!.source}", modifier = Modifier.testTag("details_source"))
         Text(
-            text = "Kategorija: ${newsItem.category}",
-            modifier = Modifier.testTag("details_category")
-        )
-        Text(
-            text = "Izvor: ${newsItem.source}",
-            modifier = Modifier.testTag("details_source")
-        )
-        Text(
-            text = "Datum: ${try { LocalDate.parse(newsItem.publishedDate, formatter).format(outputFormatter) } catch (e: Exception) { newsItem.publishedDate }}",
+            "Datum: ${try { LocalDate.parse(newsItem!!.publishedDate, inputFormatter).format(outputFormatter) } catch (e: Exception) { newsItem!!.publishedDate }}",
             modifier = Modifier.testTag("details_date")
         )
 
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = "Povezane vijesti iz iste kategorije", style = MaterialTheme.typography.titleMedium)
+
+        Text(
+            text = "Povezane vijesti iz iste kategorije",
+            style = MaterialTheme.typography.titleMedium
+        )
 
         relatedNews.forEachIndexed { index, item ->
             Text(
                 text = item.title,
                 modifier = Modifier
                     .clickable {
-                        navController.navigate("details/${item.uuid}"){
-                            popUpTo("details/${newsItem.uuid}") {
-                                inclusive = true
-                            }
-                        }
+                        navController.navigate("details/${item.uuid}")
                     }
                     .testTag("related_news_title_${index + 1}")
+                    .padding(vertical = 4.dp)
             )
         }
 

@@ -9,9 +9,23 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import etf.ri.rma.newsfeedapp.data.NewsData
+import etf.ri.rma.newsfeedapp.data.network.NewsDAO
 import kotlinx.coroutines.flow.collectLatest
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import etf.ri.rma.newsfeedapp.model.NewsItem
+
+val categoryDisplayToApi = mapOf(
+    "Politika" to "politics",
+    "Sport" to "sports",
+    "Nauka/tehnologija" to "tech",
+    "Zdravlje" to "general",
+    "Sve" to "general"
+)
+
+fun mapToApiCategory(displayCategory: String): String {
+    return categoryDisplayToApi[displayCategory] ?: "general"
+}
 
 @Composable
 fun NewsFeedScreen(navController: NavController) {
@@ -24,6 +38,9 @@ fun NewsFeedScreen(navController: NavController) {
 
     val outputFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
     val savedStateHandle = navController.currentBackStackEntry?.savedStateHandle
+
+    val newsDAO = remember { NewsDAO() }
+    var featuredNews by remember { mutableStateOf<List<NewsItem>>(emptyList()) }
 
     LaunchedEffect(Unit) {
         navController.currentBackStackEntryFlow.collectLatest { backStackEntry ->
@@ -45,8 +62,21 @@ fun NewsFeedScreen(navController: NavController) {
         }
     }
 
+    LaunchedEffect(selectedCategory) {
+        if (selectedCategory != "Sve") {
+            try {
+                val apiCategory = mapToApiCategory(selectedCategory)
+                featuredNews = newsDAO.getTopStoriesByCategory(apiCategory)
+            } catch (e: Exception) {
+                featuredNews = emptyList()
+            }
+        } else {
+            featuredNews = emptyList()
+        }
+    }
+
     val filteredNews = allNews
-        .filter { newsItem -> selectedCategory == "Sve" || newsItem.category == selectedCategory }
+        .filter { newsItem -> selectedCategory == "Sve" || newsItem.category == mapToApiCategory(selectedCategory) }
         .filter { newsItem ->
             selectedRange?.let { range ->
                 val (startString, endString) = range
@@ -108,6 +138,13 @@ fun NewsFeedScreen(navController: NavController) {
                 label = { Text("Više filtera") }
             )
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        FeaturedNewsSection(
+            featuredNews = featuredNews,
+            navController = navController
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 

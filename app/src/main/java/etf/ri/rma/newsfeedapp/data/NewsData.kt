@@ -52,7 +52,7 @@ object NewsData {
                 title = "ADB President Announces $10 Billion for India's Urban Infrastructure",
                 snippet = "Asian Development Bank (ADB) President Masato Kanda has committed up to USD 10 billion, including third-party capital...",
                 imageUrl = "https://www.deccanchronicle.com/h-upload/2025/06/01/1923505-ani-20250601113745.jpg",
-                category = "general",
+                category = "politics",
                 isFeatured = false,
                 source = "deccanchronicle.com",
                 publishedDate = "01-06-2025"
@@ -62,7 +62,7 @@ object NewsData {
                 title = "England Tour: Mukesh's Strikes Bring India A Back into Game as Lions Slip to 333/5 at Lunch",
                 snippet = "Canterbury: Pacer Mukesh Kumar struck three quick blows as India A staged a fine comeback despite Max Holden's eighth first-class hundred...",
                 imageUrl = "https://www.deccanchronicle.com/h-upload/2025/06/01/1923506-gbq81pubkaaq9at.jpg",
-                category = "general",
+                category = "politics",
                 isFeatured = false,
                 source = "deccanchronicle.com",
                 publishedDate = "01-06-2025"
