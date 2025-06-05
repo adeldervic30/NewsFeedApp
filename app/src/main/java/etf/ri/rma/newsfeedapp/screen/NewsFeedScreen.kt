@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.collectLatest
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import etf.ri.rma.newsfeedapp.model.NewsItem
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 val categoryDisplayToApi = mapOf(
     "Politika" to "politics",
@@ -29,7 +31,7 @@ fun mapToApiCategory(displayCategory: String): String {
 
 @Composable
 fun NewsFeedScreen(navController: NavController) {
-    val allNews = remember { NewsData.getAllNews() }
+    val allNews = remember { mutableStateListOf<NewsItem>() }
 
     var selectedCategory by rememberSaveable { mutableStateOf("Sve") }
     var sortOrder by rememberSaveable { mutableStateOf<SortOrder?>(null) }
@@ -63,15 +65,20 @@ fun NewsFeedScreen(navController: NavController) {
     }
 
     LaunchedEffect(selectedCategory) {
+        val apiCategory = mapToApiCategory(selectedCategory)
         if (selectedCategory != "Sve") {
             try {
-                val apiCategory = mapToApiCategory(selectedCategory)
-                featuredNews = newsDAO.getTopStoriesByCategory(apiCategory)
+                val newNews = newsDAO.getTopStoriesByCategory(apiCategory)
+                allNews.clear()
+                allNews.addAll(newsDAO.getAllNewsCached())
+                featuredNews = newNews
             } catch (e: Exception) {
                 featuredNews = emptyList()
             }
         } else {
             featuredNews = emptyList()
+            allNews.clear()
+            allNews.addAll(newsDAO.getAllNewsCached())
         }
     }
 

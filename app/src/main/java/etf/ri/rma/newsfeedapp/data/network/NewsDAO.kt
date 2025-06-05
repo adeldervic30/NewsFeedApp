@@ -15,9 +15,9 @@ import java.util.regex.Pattern
 class NewsDAO {
 
     private var apiService: NewsApiService = RetrofitInstance.api
-
     private val allStoriesCache = mutableListOf<NewsItem>()
     private val categoryFetchTimestamps = mutableMapOf<String, Long>()
+    private val imageDAO = ImagaDAO()
 
     companion object {
         private const val CACHE_TIMEOUT_MS = 30_000L
@@ -36,9 +36,7 @@ class NewsDAO {
     }
 
     suspend fun getTopStoriesByCategory(category: String): List<NewsItem> = withContext(Dispatchers.IO) {
-        if (category !in VALID_CATEGORIES) {
-            throw IllegalArgumentException("Invalid category: $category")
-        }
+        if (category !in VALID_CATEGORIES) throw IllegalArgumentException("Invalid category: $category")
 
         val now = System.currentTimeMillis()
         val lastFetch = categoryFetchTimestamps[category] ?: 0L
@@ -58,7 +56,12 @@ class NewsDAO {
             )
 
             val newFeatured = response.data.take(3).map { article ->
-                article.toNewsItem(category).copy(isFeatured = true)
+                val item = article.toNewsItem(category).copy(isFeatured = true)
+
+                val tags = item.imageUrl?.let { imageDAO.getTags(it) } ?: emptyList()
+                item.imageTags = ArrayList(tags)
+
+                item
             }
 
             newFeatured.forEach { newItem ->
@@ -71,7 +74,6 @@ class NewsDAO {
             }
 
             categoryFetchTimestamps[category] = now
-
             return@withContext newFeatured
         } catch (e: Exception) {
             Log.e("NewsDAO", "Error fetching top stories: ${e.message}")
@@ -115,7 +117,6 @@ class NewsDAO {
         }
     }
 
-
     private fun markOldFeaturedAsStandard(category: String) {
         for (i in allStoriesCache.indices) {
             val item = allStoriesCache[i]
@@ -126,6 +127,10 @@ class NewsDAO {
     }
 
     fun getAllNewsCached(): List<NewsItem> = allStoriesCache.toList()
+
+    suspend fun getNewsByUUID(uuid: String): NewsItem? = withContext(Dispatchers.IO) {
+        return@withContext allStoriesCache.find { it.uuid == uuid }
+    }
 
     private fun similarityScore(a: NewsItem, b: NewsItem): Double {
         val wordsA = a.title.lowercase().split(" ").toSet()
