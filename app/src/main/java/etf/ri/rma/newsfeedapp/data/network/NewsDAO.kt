@@ -128,9 +128,6 @@ class NewsDAO {
 
     fun getAllNewsCached(): List<NewsItem> = allStoriesCache.toList()
 
-    suspend fun getNewsByUUID(uuid: String): NewsItem? = withContext(Dispatchers.IO) {
-        return@withContext allStoriesCache.find { it.uuid == uuid }
-    }
 
     private fun similarityScore(a: NewsItem, b: NewsItem): Double {
         val wordsA = a.title.lowercase().split(" ").toSet()
