@@ -8,6 +8,7 @@ import etf.ri.rma.newsfeedapp.data.network.api.NewsApiService
 import etf.ri.rma.newsfeedapp.data.network.exception.InvalidUUIDException
 import etf.ri.rma.newsfeedapp.dto.toNewsItem
 import etf.ri.rma.newsfeedapp.model.NewsItem
+import etf.ri.rma.newsfeedapp.model.TagEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.regex.Pattern
@@ -58,8 +59,9 @@ class NewsDAO {
             val newFeatured = response.data.take(3).map { article ->
                 val item = article.toNewsItem(category).copy(isFeatured = true)
 
-                val tags = item.imageUrl?.let { imageDAO.getTags(it) } ?: emptyList()
-                item.imageTags = ArrayList(tags)
+                val tags = item.imageUrl?.let { imageDAO.getTags(it) } ?: arrayListOf()
+                val tagEntities = tags.map { TagEntity(value = it) }
+                item.imageTags = ArrayList(tagEntities)
 
                 item
             }

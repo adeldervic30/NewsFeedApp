@@ -9,5 +9,5 @@ data class NewsItem(
     val isFeatured: Boolean,
     val source: String,
     val publishedDate: String,
-    var imageTags: ArrayList<String> = arrayListOf()
+    var imageTags: ArrayList<TagEntity> = arrayListOf()
 )

@@ -1,9 +1,11 @@
 import org.gradle.kotlin.dsl.implementation
 
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    id("com.google.devtools.ksp")
 }
 
 android {
@@ -59,12 +61,20 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.squareup.okhttp3:okhttp-tls:4.12.0")
     implementation("io.coil-kt:coil-compose:2.5.0")
+    implementation("androidx.room:room-runtime:2.7.1")
+    implementation(libs.androidx.junit.ktx)
+    ksp("androidx.room:room-compiler:2.7.1")
+
+
 
 
 
 
     testImplementation(libs.junit)
     testImplementation(kotlin("test"))
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.4")
+
+
 
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -73,7 +83,7 @@ dependencies {
     androidTestImplementation("org.jetbrains.kotlin:kotlin-test")
     androidTestImplementation ("androidx.navigation:navigation-testing:2.7.3")
     androidTestImplementation("com.squareup.okhttp3:mockwebserver:4.12.0")
-
+    androidTestImplementation("androidx.room:room-testing:2.7.1")
 
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
